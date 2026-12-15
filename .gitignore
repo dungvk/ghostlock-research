@@ -1,0 +1,15 @@
+# Large binary directories (stored on Google Drive — see docs/LARGE-FILES-DRIVE.md)
+firmware/
+build/
+logs/
+tools/*
+!tools/wsl-toolcheck.sh
+
+# External upstream Git repositories (see README.md for source URLs)
+repos/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
