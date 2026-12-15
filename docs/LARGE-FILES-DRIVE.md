@@ -8,7 +8,18 @@ Các file dung lượng lớn không được commit trực tiếp lên Git mà 
 
 ### 1. `firmware/`
 - **Thư mục Drive**: https://drive.google.com/drive/folders/1SNHI8rxY6RwaBimLWVm6lqdF-dv42kQw
-- `A055FXXUJDZJ1_XXV.zip` (~6.48 GB — firmware đầy đủ `SM-A055F` region `XXV`, bao gồm `AP_*.tar.md5`, `BL_*.tar.md5`, `CP_*.tar.md5`, `CSC_*.tar.md5`): *(uploading...)*
+- `A055FXXUJDZJ1_XXV.zip` (`6,790,787,530` bytes ≈ 6.48 GB — firmware đầy đủ `SM-A055F` region `XXV`, gồm `AP_*.tar.md5`, `BL_*.tar.md5`, `CP_*.tar.md5`, `CSC_*.tar.md5`), được tách thành 11 phần 600 MB để tải ổn định:
+  - `A055FXXUJDZJ1_XXV.zip.part00` (600 MB): https://drive.google.com/file/d/1ja41ri3m_XrvCuvnJOLmZtsGBg6uJ21d/view
+  - `A055FXXUJDZJ1_XXV.zip.part01` (600 MB): https://drive.google.com/file/d/1vjyVa2H0C2q2kV4yyEukJH-_7Og6U2dU/view
+  - `A055FXXUJDZJ1_XXV.zip.part02` (600 MB): https://drive.google.com/file/d/1cJuat4BRQgovXqrbAdgbqiJJFCHQy_sG/view
+  - `A055FXXUJDZJ1_XXV.zip.part03` (600 MB): https://drive.google.com/file/d/1pQOzAUqKDJHyYZt4DXssT2qDeXRapJk4/view
+  - `A055FXXUJDZJ1_XXV.zip.part04` (600 MB): https://drive.google.com/file/d/11k1KpWCTEshsudbCJ75TAOCkhlYHPT19/view
+  - `A055FXXUJDZJ1_XXV.zip.part05` (600 MB): https://drive.google.com/file/d/1rnKJmSgTHU_Ya8nYSopNt-DQtbCWdN9m/view
+  - `A055FXXUJDZJ1_XXV.zip.part06` (600 MB): https://drive.google.com/file/d/1xyoNXctkoElCsrcECZNY0G6H16J4MG3b/view
+  - `A055FXXUJDZJ1_XXV.zip.part07` (600 MB): https://drive.google.com/file/d/1dNlTTLO-wstxXCTfjhG2o7Qn8ZXdPuKg/view
+  - `A055FXXUJDZJ1_XXV.zip.part08` (600 MB): https://drive.google.com/file/d/1mObgu7H4RzqLky6P6pywFv4Mq2QzJbaA/view
+  - `A055FXXUJDZJ1_XXV.zip.part09` (600 MB): https://drive.google.com/file/d/1EKxTqeBF0re-uORXFPDDxGOUK0U0DBNL/view
+  - `A055FXXUJDZJ1_XXV.zip.part10` (476.2 MB): https://drive.google.com/file/d/1aPhtROOyrrSXbyU0ANu4nN-Yy1JW0jNY/view
 
 ### 2. `build/`
 - **Thư mục Drive**: https://drive.google.com/drive/folders/1XfSW5QMCt08uM_0qDPnnZfRfa7i99z4O
@@ -37,9 +48,12 @@ mkdir -p build
 tar -xzf build-a05-build.tar.gz -C build
 tar -xzf build-extract-JDZJ1.tar.gz -C build
 
-# Đặt firmware vào đúng vị trí
+# Ghép lại và đặt firmware vào đúng vị trí
 mkdir -p firmware/A05/SM-A055F
-mv A055FXXUJDZJ1_XXV.zip firmware/A05/SM-A055F/
+# Trên Linux/macOS/WSL:
+cat A055FXXUJDZJ1_XXV.zip.part* > firmware/A05/SM-A055F/A055FXXUJDZJ1_XXV.zip
+# Hoặc trên Windows CMD:
+# copy /b A055FXXUJDZJ1_XXV.zip.part* firmware\A05\SM-A055F\A055FXXUJDZJ1_XXV.zip
 
 # Giải nén tools/
 mkdir -p tools
